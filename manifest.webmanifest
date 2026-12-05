@@ -10,35 +10,50 @@
  "theme_color": "#FBF1F0",
  "shortcuts": [
   {
-   "name": "Quick add",
-   "short_name": "Quick add",
-   "url": "/#quick",
+   "name": "Brain dump",
+   "short_name": "Brain dump",
+   "url": "/#brain",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/sc-brain.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   },
   {
-   "name": "Scan a food label",
-   "short_name": "Scan label",
-   "url": "/#scan",
+   "name": "Add protein",
+   "short_name": "Protein",
+   "url": "/#protein",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/sc-protein.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   },
   {
-   "name": "New meeting note",
-   "short_name": "Meeting note",
-   "url": "/#meet",
+   "name": "Plan work time",
+   "short_name": "Plan time",
+   "url": "/#plan",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/sc-plan.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Add a cash spend",
+   "short_name": "Cash spend",
+   "url": "/#cash",
+   "icons": [
+    {
+     "src": "/icons/sc-cash.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   }
