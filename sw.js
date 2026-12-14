@@ -1,10 +1,14 @@
 // Atelier offline helper. Tries the internet first for up to 1.5 seconds, so updates show straight away;
 // on slow signal or offline it opens the last saved copy instantly.
-const C='atelier-a97bcfdbe8';
+const C='atelier-eda55de423';
 const SHELL=['/','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='atelier-share').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+  // "Share to Atelier" from TikTok / Instagram: keep the shared screenshots and text, then open the app
+  if(r.method==='POST'&&u.origin===location.origin&&u.pathname==='/share-target'){e.respondWith((async()=>{try{const f=await r.formData(),c=await caches.open('atelier-share');for(const k of await c.keys())await c.delete(k);
+    const fs=f.getAll('shots').filter(x=>x&&x.size).slice(0,3);for(let i=0;i<fs.length;i++)await c.put('/share/f'+i,new Response(fs[i],{headers:{'content-type':fs[i].type||'image/jpeg'}}));
+    await c.put('/share/meta',new Response(JSON.stringify({title:f.get('title')||'',text:f.get('text')||'',url:f.get('url')||'',n:fs.length})));}catch(x){}return Response.redirect('/?share=1',303);})());return;}
   const lib=u.hostname==='cdn.jsdelivr.net'&&u.pathname.indexOf('/npm/@supabase/')===0;
   if(r.method!=='GET'||(u.origin!==location.origin&&!lib))return;
   const key=r.mode==='navigate'?'/':r;
