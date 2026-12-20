@@ -1583,6 +1583,21 @@ body.wf-selecting #main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0
 .reel-step.on{border-style:solid;border-color:#D98A97;background:linear-gradient(160deg,#FCE4E8,#F8D3DA)}
 .pill.reel-mk{background:#FDEEF1;color:#A4505F}
 [data-theme="night"] .reel-step{background:#2A1E24;border-color:#5A3A44}[data-theme="night"] .reel-step.on{background:linear-gradient(160deg,#4A2C36,#3A2530);border-color:#C77A88}[data-theme="night"] .pill.reel-mk{background:#3A2530;color:#F2B8C3}
+.rp-card{padding:10px 14px}.rp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--blush-2)}
+.rp-d{flex:none;width:86px;font-size:12.5px;font-weight:600;color:var(--rose-deep)}.rp-d.now{background:var(--blush);border-radius:10px;padding:2px 8px;width:auto;min-width:70px}
+.rp-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.rp-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.rp-t small{font-size:11.5px;opacity:.7}
+.rp-every{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rp-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}.rp-pick{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--blush-2);background:#FFF9F8;font:inherit;color:inherit;cursor:pointer}.rp-pick small{opacity:.7;font-size:12px}.rp-pick.on{border-color:#D98A97;background:linear-gradient(160deg,#FCE4E8,#F8D3DA)}
+.wk-nav{justify-content:center;gap:8px;margin:-4px 0 10px}.wk-up{font-size:12px;color:#5E9E7A;font-weight:600}.wk-dn{font-size:12px;color:#C46A7A;font-weight:600}
+.ms-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin:0 -4px;padding:4px}.ms-track::-webkit-scrollbar{display:none}
+.ms-card{flex:0 0 100%;scroll-snap-align:center;min-height:360px;border-radius:24px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;box-sizing:border-box;color:#5A2A36;box-shadow:inset 0 0 0 1px rgba(217,138,151,.25)}
+.ms-card.c0{background:linear-gradient(160deg,#FCE4E8,#F6CAD3 60%,#FFF4EC)}.ms-card.c1{background:linear-gradient(160deg,#FFF1EC,#F9D7CF)}.ms-card.c2{background:linear-gradient(160deg,#F7EEF8,#E9D4EE)}.ms-card.c3{background:linear-gradient(160deg,#FDEEF1,#F3C6CF)}.ms-card.c4{background:linear-gradient(160deg,#FFF7EE,#F6DCC8)}.ms-card.c5{background:linear-gradient(160deg,#FFF9E8,#F7E1B5)}.ms-card.c6{background:linear-gradient(160deg,#F1F7F0,#D8EBD6)}.ms-card.c7{background:linear-gradient(160deg,#FFF4F6,#EFD0D8)}
+.ms-e{font-size:44px}.ms-big{font-family:var(--font-display,serif);font-size:58px;font-weight:700;line-height:1;color:#A4505F}.ms-lbl{font-size:16px;display:flex;flex-direction:column;gap:4px}.ms-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.ms-title{font-family:var(--font-script,serif);font-size:34px;line-height:1.1;color:#A4505F}
+.ms-sub{font-size:13.5px;opacity:.8}.ms-quote{font-style:italic;font-size:16px;max-width:260px}.ms-hint{margin-top:18px;font-size:12px;opacity:.6}
+.ms-covers{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}.ms-cov{width:52px}.ms-cov img,.ms-cov .cover{width:52px;height:78px;border-radius:6px;object-fit:cover}
+.ms-dots{display:flex;justify-content:center;gap:5px;margin-top:10px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--blush-2)}.ms-dots i.on{background:#D98A97;width:16px;border-radius:4px}
+[data-theme="night"] .rp-pick{background:#2A1E24;border-color:#5A3A44}[data-theme="night"] .rp-pick.on{background:linear-gradient(160deg,#4A2C36,#3A2530)}
+[data-theme="night"] .ms-card{color:#F6DDE3;background:linear-gradient(160deg,#3d2a33,#2a1e24)!important}[data-theme="night"] .ms-big,[data-theme="night"] .ms-title{color:#F2B8C3}
 .fab{transition:transform .25s ease,opacity .25s ease}
 .fab.fab-hide{transform:translateY(120px) scale(.6);opacity:0;pointer-events:none}
 .pt-prompt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--rose-deep)}
@@ -1995,6 +2010,8 @@ function save(n){
   var now=Date.now();if(!firstSave[n])firstSave[n]=now;
   clearTimeout(timers[n]);timers[n]=setTimeout(function(){flushNow(n);},Math.max(0,Math.min(800,firstSave[n]+3000-now)));
 }
+/* the "new version" check outside this script asks this before reloading */
+try{window.__atBusy=function(){return DOCS.some(function(n){return !!(dirty[n]||writing[n]||timers[n]);});};}catch(e){}
 function flushNow(n){clearTimeout(timers[n]);timers[n]=null;firstSave[n]=0;flush(n);}
 function flushAll(){DOCS.forEach(function(n){if(timers[n])flushNow(n);});uiSave();}
 document.addEventListener("visibilitychange",function(){if(document.hidden)flushAll();});
@@ -2113,7 +2130,7 @@ function housekeeping(){
   if(loaded&&typeof reformerCatchUp==="function")reformerCatchUp();
   if(loaded&&rollTop())save("work");
   if(loaded&&S.jobs){S.jobs.items=S.jobs.items||[];var sdi=S.jobs.seededIds||(S.jobs.seededIds=S.jobs.seeded?["job-co-485864"]:[]),sch=false;JOB_SEEDS.forEach(function(j){if(sdi.indexOf(j.id)>=0)return;sdi.push(j.id);if(!S.jobs.items.some(function(x){return x.id===j.id;}))S.jobs.items.push(clone(j));sch=true;});if(sch){S.jobs.seeded=true;save("jobs");}}
-  if(loaded&&typeof reelSeed==="function")reelSeed();
+  if(loaded&&typeof reelSeed==="function")reelSeed();if(loaded&&typeof reelPlanSync==="function")reelPlanSync();
   if(loaded)archiveOld();
   autoClearEvents();
 }
@@ -2305,7 +2322,7 @@ function seasonDecor(){
 function sheetAppearance(){
   var th;try{th=localStorage.getItem("hub:theme")||"system";}catch(e){th="system";}
   var sp=seasonPref();
-  openSheet('<h2>Settings</h2><div class="field"><span class="lbl">Light or dusky</span><div class="seg">'+[["system","Match phone"],["light","Light pink"],["dark","Dusky pink"],["night","Night blush"],["evening","After sunset"]].map(function(o){return '<button type="button" aria-pressed="'+(th===o[0])+'" data-act="setTheme" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div></div><div class="field"><span class="lbl">Headings</span><div class="seg">'+[["","Classic"],["hand","Handwritten"],["clean","Clean"]].map(function(o){var cur;try{cur=localStorage.getItem("hub:font")||"";}catch(e){cur="";}return '<button type="button" aria-pressed="'+(cur===o[0])+'" data-act="setFont" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div></div><div class="field"><span class="lbl">App icon colour</span><div class="swatches">'+Object.keys(ICON_TONES).map(function(k){var cur;try{cur=localStorage.getItem("hub:icon")||"rose";}catch(e){cur="rose";}var im=document.querySelector(".brand .mono");return '<button type="button" class="swatch" data-act="setIcon" data-v="'+k+'" aria-pressed="'+(cur===k)+'" aria-label="'+ICON_TONES[k][0]+'" title="'+ICON_TONES[k][0]+'"><img src="'+(im?im.src:"")+'" alt="" style="filter:'+(ICON_TONES[k][1]?"hue-rotate("+ICON_TONES[k][1]+"deg) saturate(1.1)":"none")+'"></button>';}).join("")+'</div><div class="small muted">Changes the icon and the whole app\'s colours to match. Rose keeps the pinks that change with the seasons.</div></div><div class="field"><label class="row small" style="gap:8px;font-weight:600"><input type="checkbox" id="wstartChk"'+((function(){try{return localStorage.getItem("hub:wstartOff")==="1";}catch(e){return false;}})()?"":" checked")+'> Open on Work when I arrive (weekdays 9:15 to 12)</label></div><div class="field"><button type="button" class="btn soft sm" data-act="exportOpen">📊 Export lists to Excel</button></div><div class="field"><span class="lbl">Seasonal colours</span><div class="chips" style="flex-wrap:wrap">'+[["auto","Change with the seasons"],["autumn","Autumn"],["winter","Winter"],["spring","Spring"],["summer","Summer"]].map(function(o){return '<button type="button" class="chip" aria-pressed="'+(sp===o[0])+'" data-act="setSeason" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div><div class="small muted">"Change with the seasons" switches automatically: autumn tones now, frosty mauve from December, blossom pink in spring and warm peach in summer.</div></div><div class="field"><span class="lbl">Annual leave</span><div class="small muted">'+(leaveNow()?"You\'re on leave until "+fmt(leaveNow().to,{day:"numeric",month:"short"})+".":leaveNext()?"Next leave: "+fmt(leaveNext().from,{day:"numeric",month:"short"})+" – "+fmt(leaveNext().to,{day:"numeric",month:"short"}):"Add your holidays and work quietly steps aside.")+'</div><button type="button" class="btn ghost sm" data-act="leaveOpen" style="align-self:flex-start;margin-top:6px">Manage leave</button></div><div class="field"><span class="lbl">Backup</span><div class="small muted">Save a copy of everything in Atelier (tasks, workouts, journal, money and more) as a file, just for peace of mind.</div><button type="button" class="btn ghost sm" data-act="backup" style="align-self:flex-start;margin-top:6px">Download a backup</button><button type="button" class="btn ghost sm" data-act="importPick" style="align-self:flex-start;margin-top:6px">Import a backup file</button><button type="button" class="btn ghost sm" data-act="photoMove" style="align-self:flex-start;margin-top:6px">Bring photos across</button><div id="pushBox" style="margin-top:14px"><div class="small" style="font-weight:700">🔔 Urgent notifications</div><div class="small muted" id="pushMsg">Pings for deadlines, urgent tasks and things starting soon. Nothing else.</div><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="pushToggle" id="pushBtn">Turn on</button><button type="button" class="btn ghost sm" data-act="pushTest" id="pushTestBtn" hidden>Send a test</button><button type="button" class="btn ghost sm" data-act="pushLocal" id="pushLocalBtn" hidden>Check this phone</button></div></div></div><div class="field"><span class="lbl">Account</span><button type="button" class="btn ghost sm" data-act="changePw" style="align-self:flex-start">Change password</button><button type="button" class="btn ghost sm" data-act="signOut" style="align-self:flex-start;margin-top:6px">Sign out</button></div><div class="small muted" style="text-align:center;margin-top:10px">Running on atelierbyam.co.uk ✿ · version from 20 Dec, 16:13</div><div class="sheet-actions"><div class="right"><button type="button" class="btn" data-act="closeSheet">Done</button></div></div>',{kind:"appearance",noFocus:true});setTimeout(function(){if(typeof pushRefresh==="function")pushRefresh();},60);
+  openSheet('<h2>Settings</h2><div class="field"><span class="lbl">Light or dusky</span><div class="seg">'+[["system","Match phone"],["light","Light pink"],["dark","Dusky pink"],["night","Night blush"],["evening","After sunset"]].map(function(o){return '<button type="button" aria-pressed="'+(th===o[0])+'" data-act="setTheme" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div></div><div class="field"><span class="lbl">Headings</span><div class="seg">'+[["","Classic"],["hand","Handwritten"],["clean","Clean"]].map(function(o){var cur;try{cur=localStorage.getItem("hub:font")||"";}catch(e){cur="";}return '<button type="button" aria-pressed="'+(cur===o[0])+'" data-act="setFont" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div></div><div class="field"><span class="lbl">App icon colour</span><div class="swatches">'+Object.keys(ICON_TONES).map(function(k){var cur;try{cur=localStorage.getItem("hub:icon")||"rose";}catch(e){cur="rose";}var im=document.querySelector(".brand .mono");return '<button type="button" class="swatch" data-act="setIcon" data-v="'+k+'" aria-pressed="'+(cur===k)+'" aria-label="'+ICON_TONES[k][0]+'" title="'+ICON_TONES[k][0]+'"><img src="'+(im?im.src:"")+'" alt="" style="filter:'+(ICON_TONES[k][1]?"hue-rotate("+ICON_TONES[k][1]+"deg) saturate(1.1)":"none")+'"></button>';}).join("")+'</div><div class="small muted">Changes the icon and the whole app\'s colours to match. Rose keeps the pinks that change with the seasons.</div></div><div class="field"><label class="row small" style="gap:8px;font-weight:600"><input type="checkbox" id="wstartChk"'+((function(){try{return localStorage.getItem("hub:wstartOff")==="1";}catch(e){return false;}})()?"":" checked")+'> Open on Work when I arrive (weekdays 9:15 to 12)</label></div><div class="field"><button type="button" class="btn soft sm" data-act="exportOpen">📊 Export lists to Excel</button></div><div class="field"><span class="lbl">Seasonal colours</span><div class="chips" style="flex-wrap:wrap">'+[["auto","Change with the seasons"],["autumn","Autumn"],["winter","Winter"],["spring","Spring"],["summer","Summer"]].map(function(o){return '<button type="button" class="chip" aria-pressed="'+(sp===o[0])+'" data-act="setSeason" data-v="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div><div class="small muted">"Change with the seasons" switches automatically: autumn tones now, frosty mauve from December, blossom pink in spring and warm peach in summer.</div></div><div class="field"><span class="lbl">Annual leave</span><div class="small muted">'+(leaveNow()?"You\'re on leave until "+fmt(leaveNow().to,{day:"numeric",month:"short"})+".":leaveNext()?"Next leave: "+fmt(leaveNext().from,{day:"numeric",month:"short"})+" – "+fmt(leaveNext().to,{day:"numeric",month:"short"}):"Add your holidays and work quietly steps aside.")+'</div><button type="button" class="btn ghost sm" data-act="leaveOpen" style="align-self:flex-start;margin-top:6px">Manage leave</button></div><div class="field"><span class="lbl">Backup</span><div class="small muted">Save a copy of everything in Atelier (tasks, workouts, journal, money and more) as a file, just for peace of mind.</div><button type="button" class="btn ghost sm" data-act="backup" style="align-self:flex-start;margin-top:6px">Download a backup</button><button type="button" class="btn ghost sm" data-act="importPick" style="align-self:flex-start;margin-top:6px">Import a backup file</button><button type="button" class="btn ghost sm" data-act="photoMove" style="align-self:flex-start;margin-top:6px">Bring photos across</button><div id="pushBox" style="margin-top:14px"><div class="small" style="font-weight:700">🔔 Urgent notifications</div><div class="small muted" id="pushMsg">Pings for deadlines, urgent tasks and things starting soon. Nothing else.</div><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="pushToggle" id="pushBtn">Turn on</button><button type="button" class="btn ghost sm" data-act="pushTest" id="pushTestBtn" hidden>Send a test</button><button type="button" class="btn ghost sm" data-act="pushLocal" id="pushLocalBtn" hidden>Check this phone</button></div></div></div><div class="field"><span class="lbl">Account</span><button type="button" class="btn ghost sm" data-act="changePw" style="align-self:flex-start">Change password</button><button type="button" class="btn ghost sm" data-act="signOut" style="align-self:flex-start;margin-top:6px">Sign out</button></div><div class="small muted" style="text-align:center;margin-top:10px">Running on atelierbyam.co.uk ✿ · version from 20 Dec, 16:37</div><div class="sheet-actions"><div class="right"><button type="button" class="btn" data-act="closeSheet">Done</button></div></div>',{kind:"appearance",noFocus:true});setTimeout(function(){if(typeof pushRefresh==="function")pushRefresh();},60);
 }
 /* streaks */
 function dayLogged(d){var j=S.journal,x=j.days[d]||{},l=j.log[d]||{};return !!(x.mood||x.win||(x.grateful||[]).some(function(g){return g;})||Object.keys(l).length);}
@@ -2391,7 +2408,7 @@ function recapSection(){
   function tile(icon,val,label){return '<div class="tile" style="cursor:default">'+ill(icon)+'<b>'+val+'</b><span>'+label+'</span></div>';}
   return '<section class="sec"><div class="recap-head"><h2 style="font-family:var(--font-script);font-size:27px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px">'+ill("calendar")+(isCur?"Your month":"Recap")+'</h2><div class="row"><button class="icon" aria-label="Previous month" data-act="recapMonth" data-v="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="small" style="font-weight:600;min-width:112px;text-align:center">'+monthLabel(mk)+'</span><button class="icon" aria-label="Next month" data-act="recapMonth" data-v="1"'+(isCur?' disabled style="opacity:.3"':"")+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>'+
     '<div class="card soft"><div class="recap-line">'+esc(head+up)+'</div>'+(tg?'<div class="recap-genre">'+ill("tv")+'<div class="grow"><small>Top genre '+(isCur?"this month":"that month")+'</small><div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">'+genreTag(tg.g,"lg")+'<span class="small muted">'+plural(tg.n,"book & show").replace("book & shows","books & shows")+(tg.next?' · then '+esc(tg.next):'')+'</span></div></div></div>':'')+'</div>'+
-    '<div class="tiles">'+tile("strength",r.workouts,"Workouts")+tile("reformer",r.ref,"Reformer")+tile("piggy",r.saved?money(r.saved):"£0","Saved")+tile("leaf",r.ticks,"Habits ticked")+tile("book",r.days,"Days journalled")+tile("route",r.km,"Km")+tile("cap",(Math.round(r.study/6)/10)+"h","Study")+'</div><button class="btn ig-btn" data-act="igCard" data-v="'+mk+'">'+ICON.spark+' Make my Insta card</button></section>';
+    '<div class="tiles">'+tile("strength",r.workouts,"Workouts")+tile("reformer",r.ref,"Reformer")+tile("piggy",r.saved?money(r.saved):"£0","Saved")+tile("leaf",r.ticks,"Habits ticked")+tile("book",r.days,"Days journalled")+tile("route",r.km,"Km")+tile("cap",(Math.round(r.study/6)/10)+"h","Study")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ig-btn" data-act="igCard" data-v="'+mk+'">'+ICON.spark+' Make my Insta card</button><button class="btn soft" data-act="mStory" data-v="'+mk+'">💌 Month story</button></div></section>';
 }
 /* ---------- capture helpers ---------- */
 var FROMS=["Me","Manager","Colleague","Nursery staff","Tanya"];
@@ -5252,6 +5269,7 @@ function reelsView(){var R=reels(),T=R.filter(function(r){return reelSt(r)==="to
   if(M.length)o+='<section class="sec"><div class="sec-head"><h2>'+ill("camera")+'Making now</h2><span class="sub">Images → Canva → CapCut</span></div>'+M.slice().sort(function(a,b){return reelStepI(b)-reelStepI(a);}).map(reelRowH).join("")+'</section>';
   if(nx)o+='<section class="sec"><div class="sec-head"><h2>'+ill("camera")+'Next to make</h2><span class="sub">@niqabelle.co</span></div><div class="card soft"><div class="eyebrow">'+esc(nx.cat||"Idea")+(nx.script?" · Script ready":"")+'</div><h3 style="margin:4px 0 0">'+esc(nx.title)+'</h3><div class="reel-pov">'+esc(nx.pov||"")+'</div><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="reelOpen" data-id="'+esc(nx.id)+'">Open prompts</button>'+reelStepBtn(nx,"soft").replace(" sm\"","\"")+'</div></div></section>';
   else if(R.length)o+='<section class="sec"><div class="card soft">'+emptyArt("camera","Every idea is posted ✿","Add a new idea whenever one comes to you.")+'</div></section>';
+  o+=reelPlanH();
   o+='<section class="sec" id="reelProg">'+reelProgH()+'</section>';
   o+='<section class="sec"><input class="in" type="search" id="reelQ" value="'+esc(UI.reelQ||"")+'" placeholder="Search '+R.length+' ideas, e.g. winter, gym, coffee" autocomplete="off" aria-label="Search your video ideas"></section>';
   o+='<div class="sec row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">'+chipRow(["To make","Making","Ready","Posted","All"],f,"reelFilter")+'<button class="btn sm" data-act="reelNew">+ Add an idea</button></div>';
@@ -5325,6 +5343,130 @@ var REEL_ACTS={
   reelCopy:function(el){var r=reelById(el.dataset.id);if(!r)return;var k=el.dataset.k,m=/^s(\d+)([imtx])$/.exec(k),txt=k==="pov"?r.pov:k==="ig"?r.ig:k==="tt"?r.tt:k==="full"?reelFull(r):k==="img"?reelImg(r):m&&r.script&&r.script[+m[1]]?r.script[+m[1]][{i:"img",m:"mv",t:"txt",x:"sfx"}[m[2]]]:"";if(!txt)return;var ta=el.closest(".reel-blk");copyOut(txt,"Copied ✿ Paste it in",null);},
   reelDel:function(el){var id=el.dataset.id,R=reels(),i=R.findIndex(function(x){return x.id===id;});if(i<0)return;R.splice(i,1);save("reels");closeSheet();render();toast("Idea removed");}
 };
+
+/* ===== Dec 2026 (Asma): Niqabelle posting plan, Sunday "How did I do this week?", monthly story ===== */
+/* --- posting plan: a post day every N days (she chose 2), each day can have a Reel picked for it --- */
+REEL_POST_DAYS=[];// the old every-3-days list is replaced by the plan below
+var REEL_ANCHOR="2026-12-21";
+function reelEvery(){return parseInt((S.reels||{}).every)||2;}
+function reelPostDays(n){var k=reelEvery(),a=(S.reels||{}).anchor||REEL_ANCHOR,t=today(),d=a,diff=daysBetween(a,t),out=[];if(diff>0)d=addDays(a,Math.ceil(diff/k)*k);while(out.length<n){out.push(d);d=addDays(d,k);}return out;}
+function reelPlan(){return S.reels.plan||(S.reels.plan={});}
+function reelPostTitle(r){return r?'Post “'+r.title+'” 🎀':"Post a Niqabelle Reel 🎀";}
+function reelPlanSync(){if(!S.reels||!S.reminders||!S.reminders.items||(typeof READONLY!=="undefined"&&READONLY))return;var P=reelPlan(),t=today(),days=reelPostDays(7),ch=false,rc=false,R=S.reminders.items,ids=S.reels.planIds||(S.reels.planIds=[]);
+  Object.keys(P).forEach(function(d){var r=reelById(P[d]);if((d>t&&(days.indexOf(d)<0||!r||(r.status==="posted"&&r.posted!==d)))||(d===t&&!r)){delete P[d];ch=true;}});
+  var used={};Object.keys(P).forEach(function(d){if(d>=t)used[P[d]]=1;});
+  var ready=reels().filter(function(r){return r.status==="filmed"&&!used[r.id];}).sort(function(a,b){return (a.filmed||"").localeCompare(b.filmed||"");});
+  days.forEach(function(d){if(!P[d]&&ready.length&&!(S.reels.planEmpty||{})[d]){P[d]=ready.shift().id;ch=true;}});
+  /* reminders: one per post day, none for days off the plan */
+  for(var i=R.length-1;i>=0;i--){var x=R[i];if(/^reel-post-/.test(x.id)&&!x.done&&x.date>=t&&days.indexOf(x.date)<0){R.splice(i,1);rc=true;}}
+  days.forEach(function(d){var id="reel-post-"+d,x=R.find(function(y){return y.id===id;}),title=reelPostTitle(reelById(P[d]));
+    if(!x){if(ids.indexOf(id)>=0)return;ids.push(id);ch=true;R.push({id:id,title:title,date:d,time:"",cat:"personal",repeat:"none",notes:"Captions are ready to copy in Track → Niqabelle",done:false});rc=true;}
+    else if(!x.done&&x.title!==title){x.title=title;rc=true;}});
+  if(ids.length>60){S.reels.planIds=ids.slice(-60);}
+  if(ch)save("reels");if(rc)save("reminders");return ch||rc;}
+function reelDayLbl(d){var t=today();return d===t?"Today":d===addDays(t,1)?"Tomorrow":fmt(d,{weekday:"short",day:"numeric",month:"short"});}
+function reelPlanH(){var P=reelPlan(),days=reelPostDays(6),k=reelEvery();
+  return '<section class="sec" id="reelPlan"><div class="sec-head"><h2>'+ill("calendar")+'Posting plan</h2><span class="sub">every '+(k===1?"day":k+" days")+'</span></div><div class="card rp-card">'+
+    days.map(function(d){var r=reelById(P[d]),rd=r&&r.status==="filmed";return '<div class="rp-row" data-id="rp-'+d+'"><span class="rp-d'+(d===today()?" now":"")+'">'+esc(reelDayLbl(d))+'</span>'+
+      (r?'<button class="rp-t" data-act="reelOpen" data-id="'+esc(r.id)+'"><b>'+esc(r.title)+'</b><small>'+(rd?"🎬 Ready to post":r.status==="posted"?"✓ Posted":reelStepI(r)>=0?REEL_STEPS[reelStepI(r)].e+" "+esc(REEL_STEPS[reelStepI(r)].l):"Not started yet")+'</small></button>':'<span class="rp-t muted small">Nothing picked yet</span>')+
+      '<button class="btn ghost sm" data-act="reelPick" data-v="'+d+'">'+(r?"Swap":"＋ Pick")+'</button></div>';}).join("")+
+    '<div class="rp-every"><span class="small muted">Post every</span>'+[1,2,3].map(function(n){return '<button class="chip" data-act="reelEvery" data-v="'+n+'" aria-pressed="'+(n===k)+'">'+(n===1?"day":n+" days")+'</button>';}).join("")+'</div>'+
+    '<div class="small muted" style="margin-top:6px">Reels you finish in CapCut fill the next free day by themselves.</div></div></section>';}
+function sheetReelPick(d){var P=reelPlan(),cur=P[d],used={};Object.keys(P).forEach(function(x){if(x!==d&&x>=today())used[P[x]]=x;});
+  var L=reels().filter(function(r){return r.status!=="posted";}).sort(function(a,b){var ra=r0(a),rb=r0(b);return ra-rb;});function r0(r){return r.status==="filmed"?0:r.status==="videos"?1:r.status==="images"?2:3;}
+  var row=function(r){return '<button type="button" class="rp-pick'+(r.id===cur?" on":"")+'" data-act="reelPickSet" data-v="'+d+'" data-id="'+esc(r.id)+'"><b>'+esc(r.title)+'</b><small>'+(r.status==="filmed"?"🎬 Ready to post":reelStepI(r)>=0?REEL_STEPS[reelStepI(r)].e+" "+esc(REEL_STEPS[reelStepI(r)].l):esc(r.cat||"Idea"))+(used[r.id]?" · planned for "+esc(reelDayLbl(used[r.id])):"")+'</small></button>';};
+  var A=L.filter(function(r){return r0(r)<3;}),B=L.filter(function(r){return r0(r)===3;}).slice(0,12);
+  openSheet('<h2>Reel for '+esc(reelDayLbl(d).toLowerCase()==="today"?"today":reelDayLbl(d))+'</h2><div class="small muted" style="margin-top:-6px">'+esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))+'</div>'+
+    (A.length?'<div class="lbl" style="margin-top:12px">Ready or in the making</div><div class="rp-list">'+A.map(row).join("")+'</div>':'')+
+    (B.length?'<div class="lbl" style="margin-top:12px">Ideas to make</div><div class="rp-list">'+B.map(row).join("")+'</div>':'')+
+    '<div class="sheet-actions">'+(cur?'<button type="button" class="btn ghost" data-act="reelPickSet" data-v="'+d+'" data-id="">Leave this day empty</button>':'')+'<div class="right"><button type="button" class="btn soft" data-act="closeSheet">Close</button></div></div>',{kind:"reelPick",d:d,noFocus:true});}
+function niqHabitId(){return habitIdLike(/niqabelle|nerdy quirks|she writes/i,"ht5z1wzfr1j");}
+var _reelPost=REEL_ACTS.reelPost;
+Object.assign(REEL_ACTS,{
+  reelPost:function(el){var r=reelById(el.dataset.id),was=r&&r.status==="posted";_reelPost(el);if(!r)return;var t=today(),hid=niqHabitId(),l;
+    if(!was&&r.status==="posted"){var rm=(S.reminders.items||[]).find(function(x){return x.id==="reel-post-"+t&&!x.done;});if(rm){rm.done=true;rm.doneAt=t;save("reminders");}
+      Object.keys(reelPlan()).forEach(function(d){if(reelPlan()[d]===r.id&&d>t)delete reelPlan()[d];});reelPlan()[t]=r.id;
+      if(hid){l=S.journal.log[t]=S.journal.log[t]||{};if(!l[hid]){l[hid]=true;save("journal");}}}
+    else if(was&&r.status!=="posted"&&hid){var any=reels().some(function(x){return x.status==="posted"&&x.posted===t;});l=S.journal.log[t]||{};if(!any&&l[hid]){delete l[hid];save("journal");}}
+    reelPlanSync();render();},
+  reelPick:function(el){sheetReelPick(el.dataset.v);},
+  reelPickSet:function(el){var d=el.dataset.v,id=el.dataset.id,P=reelPlan(),E=S.reels.planEmpty=S.reels.planEmpty||{};
+    Object.keys(P).forEach(function(x){if(x!==d&&x>=today()&&P[x]===id)delete P[x];});if(id){P[d]=id;delete E[d];}else{delete P[d];E[d]=1;}
+    Object.keys(E).forEach(function(x){if(x<today())delete E[x];});save("reels");reelPlanSync();closeSheet();render();toast(id?"Planned for "+reelDayLbl(d).toLowerCase()+" ✿":"Left empty");},
+  reelEvery:function(el){var n=parseInt(el.dataset.v)||2;if(n===reelEvery())return;S.reels.every=n;var t=today(),P=reelPlan(),fut=Object.keys(P).filter(function(d){return d>=t;}).sort(),keep=fut.map(function(d){return P[d];});
+    fut.forEach(function(d){delete P[d];});S.reels.anchor=addDays(t,1);S.reels.planEmpty={};
+    reelPostDays(keep.length).forEach(function(d,i){P[d]=keep[i];});save("reels");reelPlanSync();render();toast("Posting every "+(n===1?"day":n+" days")+" ✿");}
+});
+/* habits: her "Posted for Nerdy Quirks / She Writes Anyway" habit is now Niqabelle, and ticks itself when a Reel is posted */
+var _jm0=journalMigrations;journalMigrations=function(){var ch=_jm0(),J=S.journal;if(!J)return ch;var M=J.mig=J.mig||{};
+  if(!M.niqHabit){(J.groups||[]).forEach(function(g){(g.habits||[]).forEach(function(h){if(h.id==="ht5z1wzfr1j"||/nerdy quirks|she writes anyway/i.test(h.name||""))h.name="Posted on Niqabelle 🎀";});});M.niqHabit=1;save("journal");ch=true;}
+  return ch;};
+
+/* --- "How did I do this week?" (Sundays on Today; ‹ › for other weeks) --- */
+function wkWin(x){x=String(x||"").trim();return x&&!/^(none|n\/?a|-|nothing|no)$/i.test(x)?x:"";}
+function weekStats(ws){var D=[],t=today();for(var i=0;i<7;i++)D.push(addDays(ws,i));var inW=function(d){return d&&d>=ws&&d<=D[6];},past=D.filter(function(d){return d<=t;});
+  var W=S.fitness.workouts.filter(function(w){return inW(w.date)&&w.type!=="Steps";}),T=proteinTarget(),J=S.journal.days;
+  var prot=past.filter(function(d){return T&&proteinTotal(d)>=T;}).length,ci=past.filter(function(d){var x=J[d]||{};return !!(x.mood||(x.moods||[]).length||wkWin(x.win)||x.done);}).length;
+  var ticks=past.reduce(function(a,d){return a+Object.keys(S.journal.log[d]||{}).filter(function(k){return S.journal.log[d][k];}).length;},0);
+  var wat=past.map(function(d){return parseFloat((J[d]||{}).water);}).filter(function(v){return v>0;}),sl=past.map(function(d){return parseFloat((J[d]||{}).sleep);}).filter(function(v){return v>0;});
+  var avg=function(a){return a.length?Math.round(a.reduce(function(x,y){return x+y;},0)/a.length*10)/10:0;};
+  var best=null;past.forEach(function(d){var x=J[d]||{},r=parseFloat(x.rating)||0;if(r&&(!best||r>best.r||(r===best.r&&wkWin(x.win)&&!best.win)))best={d:d,r:r,win:wkWin(x.win)};});
+  var M=moneyDoc(),spent=0;M.tx.forEach(function(x){if(inW(x.d)&&mcat(x.c)[3]==="spend")spent-=x.v;});var last=M.tx.reduce(function(a,x){return x.d>a?x.d:a;},"");
+  return{ws:ws,we:D[6],past:past.length,workouts:W.length,mins:W.reduce(function(a,w){return a+(parseFloat(w.mins)||0);},0),ref:W.filter(function(w){return w.type==="Reformer Pilates";}).length,
+    prot:prot,protOn:!!T,ci:ci,ticks:ticks,water:avg(wat),sleep:avg(sl),best:best,spent:Math.round(spent*100)/100,wkBud:Math.round(mBudgetTotal()*12/52),moneyTo:last,
+    posted:reels().filter(function(r){return r.status==="posted"&&inW(r.posted);}),books:books().filter(function(b){return b.shelf==="finished"&&inW(b.finished);})};}
+function weekCardH(){var s=weekStats(weekStart(today())),b=[];if(s.workouts)b.push(plural(s.workouts,"workout"));if(s.protOn)b.push("protein "+plural(s.prot,"day"));if(s.posted.length)b.push(plural(s.posted.length,"Reel")+" posted");
+  return '<section class="sec"><button class="card soft row banner wr-banner" data-act="weekRecap"><span class="wr-spark">📊</span><div class="grow"><b>How did I do this week?</b><div class="small muted">'+(b.length?esc(b.join(" · ")):"Your week in one look")+'</div></div><span class="icon">'+ICON.arrow+'</span></button></section>';}
+function sheetWeek(){var cur=weekStart(today()),ws=addDays(cur,7*(UI.wkOff||0)),s=weekStats(ws),p=weekStats(addDays(ws,-7)),T=[];
+  var cmp=function(a,b){return a>b?' <span class="wk-up">▲'+(a-b)+'</span>':a<b?' <span class="wk-dn">▼'+(b-a)+'</span>':'';};
+  var tile=function(e,n,l){T.push('<div class="wr-tile"><span class="wr-e">'+e+'</span><b>'+n+'</b><small>'+l+'</small></div>');};
+  tile("🏋️‍♀️",s.workouts+cmp(s.workouts,p.workouts),s.workouts===1?"workout":"workouts");if(s.mins)tile("⏱️",(s.mins>=60?Math.floor(s.mins/60)+"h ":"")+(s.mins%60?Math.round(s.mins%60)+"m":""),"spent moving");
+  if(s.protOn)tile("💪",s.prot+"/"+s.past+cmp(s.prot,p.prot),"days you hit protein");tile("✍️",s.ci+"/"+s.past+cmp(s.ci,p.ci),"check-ins");
+  if(s.ticks)tile("🌸",s.ticks,"habit ticks");if(s.water)tile("💧",s.water+" L","water a day");if(s.sleep)tile("😴",s.sleep+"h","sleep a night");
+  tile("🎀",s.posted.length,s.posted.length===1?"Reel posted":"Reels posted");if(s.books.length)tile("📚",s.books.length,s.books.length===1?"book finished":"books finished");
+  var mline=s.moneyTo&&s.moneyTo>=s.ws?money2(s.spent)+(s.wkBud?" of about "+money2(s.wkBud)+" a week":"")+(s.moneyTo<s.we?" (statements up to "+fmt(s.moneyTo,{day:"numeric",month:"short"})+")":""):"Add this week’s statements to see it";
+  var L=[["💷 Spent",esc(mline)]];if(s.best)L.push(["🌟 Best day",esc(fmt(s.best.d,{weekday:"long"}))+" · "+s.best.r+"/5"+(s.best.win?" · “"+esc(s.best.win)+"”":"")]);
+  if(s.posted.length)L.push(["🎀 Posted",s.posted.map(function(r){return esc(r.title);}).join(", ")]);if(s.books.length)L.push(["📖 Finished",s.books.map(function(b){return esc(b.title);}).join(", ")]);
+  var good=[];if(s.workouts>=3)good.push("you moved "+s.workouts+" times");if(s.protOn&&s.prot>=4)good.push("protein was strong");if(s.posted.length>=2)good.push("Niqabelle is flying");if(s.ci>=5)good.push("you checked in nearly every day");
+  var end=good.length?"This week "+good.slice(0,2).join(" and ")+" ✿":s.past<7?"Your week is still going ✿":"Every week counts. Next one’s yours ✿";
+  openSheet('<div class="wr-head"><div class="wr-eyebrow">📊 Your week</div><h2>'+esc(fmt(s.ws,{day:"numeric",month:"short"}))+' – '+esc(fmt(s.we,{day:"numeric",month:"short"}))+'</h2></div>'+
+    '<div class="row wk-nav"><button type="button" class="btn ghost sm" data-act="wkNav" data-v="-1">‹ Week before</button>'+(UI.wkOff?'<button type="button" class="btn ghost sm" data-act="wkNav" data-v="1">Next week ›</button>':'')+'</div>'+
+    '<div class="wr-grid">'+T.join("")+'</div><div class="wr-lines">'+L.map(function(l){return '<div class="wr-line"><small>'+l[0]+'</small><b>'+l[1]+'</b></div>';}).join("")+'</div>'+
+    '<div class="wr-end">'+esc(end)+'</div><div class="small muted" style="text-align:center">▲▼ compared with the week before</div><div class="sheet-actions"><div class="right"><button type="button" class="btn" data-act="closeSheet">Close</button></div></div>',{kind:"week",noFocus:true});}
+
+/* --- "Asma's month": a swipeable story at the end of each month --- */
+function mstoryMonth(){var t=today(),d=parseInt(t.slice(8,10)),last=new Date(parseInt(t.slice(0,4)),parseInt(t.slice(5,7)),0).getDate();if(d>=last-1)return t.slice(0,7);if(d<=7)return shiftMonth(t.slice(0,7),-1);return "";}
+function monthCardH(){var mk=mstoryMonth();if(!mk)return "";return '<section class="sec"><button class="card soft row banner wr-banner" data-act="mStory" data-v="'+mk+'"><span class="wr-spark">💌</span><div class="grow"><b>Your '+esc(ymLabel(mk,{month:"long"}))+' story</b><div class="small muted">Swipe through your month ✿</div></div><span class="icon">'+ICON.arrow+'</span></button></section>';}
+function monthStory(mk){var r=recapStats(mk),inM=function(d){return d&&String(d).slice(0,7)===mk;},J=S.journal.days,D=Object.keys(J).filter(inM).sort(),T=proteinTarget(),mC={},best=null;
+  D.forEach(function(d){var x=J[d]||{};dayMoods(x).forEach(function(m){mC[m]=(mC[m]||0)+1;});var rt=parseFloat(x.rating)||0;if(rt&&(!best||rt>best.r||(rt===best.r&&wkWin(x.win)&&!best.win)))best={d:d,r:rt,win:wkWin(x.win)};});
+  var hC={};Object.keys(S.journal.log).filter(inM).forEach(function(d){Object.keys(S.journal.log[d]||{}).forEach(function(k){if(S.journal.log[d][k])hC[k]=(hC[k]||0)+1;});});var th=topOf(hC),hb=th&&allHabits().find(function(h){return h.id===th;});
+  var mm=mMonth(mk),bud=mBudgetTotal(),F=books().filter(function(b){return b.shelf==="finished"&&inM(b.finished);}),tg=topGenre(mk);
+  var protD=D.filter(function(d){return T&&d<=today()&&proteinTotal(d)>=T;}).length,ci=D.filter(function(d){var x=J[d]||{};return !!(x.mood||(x.moods||[]).length||wkWin(x.win));}).length;
+  return{mk:mk,r:r,mood:topOf(mC),moodN:mC[topOf(mC)]||0,best:best,habit:hb?hb.name:"",habitN:hb?hC[th]:0,mm:mm,bud:bud,hasMoney:mm.tx.length>0,F:F,genre:tg&&tg.g,protD:protD,ci:ci,
+    posted:reels().filter(function(x){return x.status==="posted"&&inM(x.posted);}),eps:epsInMonth(mk)};}
+function sheetMonthStory(mk){var s=monthStory(mk),r=s.r,m=ymLabel(mk,{month:"long"}),C=[];
+  var card=function(cls,e,big,lbl,extra){C.push('<div class="ms-card '+cls+'"><div class="ms-e">'+e+'</div>'+(big!==""?'<div class="ms-big">'+big+'</div>':'')+'<div class="ms-lbl">'+lbl+'</div>'+(extra||"")+'</div>');};
+  card("c0","✨","",'<span class="ms-eyebrow">Atelier presents</span><span class="ms-title">Asma’s '+esc(m)+'</span>','<div class="ms-hint">swipe ›</div>');
+  if(r.workouts)card("c1","🏋️‍♀️",r.workouts,"workouts"+(r.ref?", including "+plural(r.ref,"reformer class").replace("classs","classes"):""),r.mins?'<div class="ms-sub">'+Math.round(r.mins/60)+' hours spent moving 💪</div>':"");
+  if(s.F.length)card("c2","📚",s.F.length,s.F.length===1?"book finished":"books finished",'<div class="ms-covers">'+s.F.slice(0,6).map(function(b){return '<div class="ms-cov">'+coverH(b)+'</div>';}).join("")+'</div>'+(s.genre?'<div class="ms-sub">Mostly '+esc(s.genre)+'</div>':""));
+  if(s.posted.length)card("c3","🎀",s.posted.length,"Niqabelle Reels posted",'<div class="ms-sub">'+s.posted.slice(0,4).map(function(x){return esc(x.title);}).join(" · ")+'</div>');
+  if(s.mood)card("c4",moodEmo(s.mood),"",'<span class="ms-eyebrow">You felt mostly</span><span class="ms-title">'+esc(String(s.mood).replace(/^\S+\s/,""))+'</span>','<div class="ms-sub">'+plural(s.moodN,"day")+(s.ci?" · "+plural(s.ci,"check-in"):"")+'</div>');
+  if(s.best)card("c5","🌟","",'<span class="ms-eyebrow">Your best day</span><span class="ms-title">'+esc(fmt(s.best.d,{weekday:"long",day:"numeric",month:"long"}))+'</span>',s.best.win?'<div class="ms-quote">“'+esc(s.best.win)+'”</div>':'<div class="ms-sub">'+s.best.r+'/5</div>');
+  if(s.habit||s.protD)card("c6","🌸",s.habit?s.habitN:s.protD,s.habit?"days of "+esc(s.habit):"days you hit protein",(s.habit&&s.protD?'<div class="ms-sub">and '+plural(s.protD,"day")+' you hit your protein 💪</div>':"")+(r.ticks?'<div class="ms-sub">'+r.ticks+' habit ticks in total</div>':""));
+  if(s.hasMoney)card("c7","💷",money2(s.mm.spent),"spent"+(s.bud?" of your "+money2(s.bud)+" budget":""),(s.mm.saved>0?'<div class="ms-sub">and '+money2(s.mm.saved)+' saved 🌱</div>':"")+(s.bud&&s.mm.spent<=s.bud?'<div class="ms-sub">Under budget ✓</div>':""));
+  if(s.eps)card("c2","🎬",s.eps,"episodes watched","");
+  card("c0","💌","",'<span class="ms-title">That was your '+esc(m)+'</span>','<div class="ms-sub">On to '+esc(ymLabel(shiftMonth(mk,1),{month:"long"}))+' ✿</div>');
+  openSheet('<div class="ms-track" tabindex="0" aria-label="Your month, swipe sideways">'+C.join("")+'</div><div class="ms-dots">'+C.map(function(_,i){return '<i'+(i?"":' class="on"')+'></i>';}).join("")+'</div>'+
+    '<div class="row" style="justify-content:center;gap:8px;margin-top:6px"><button type="button" class="btn ghost sm" data-act="mStory" data-v="'+shiftMonth(mk,-1)+'">‹ '+esc(ymLabel(shiftMonth(mk,-1),{month:"short"}))+'</button>'+(mk<today().slice(0,7)?'<button type="button" class="btn ghost sm" data-act="mStory" data-v="'+shiftMonth(mk,1)+'">'+esc(ymLabel(shiftMonth(mk,1),{month:"short"}))+' ›</button>':"")+'</div>'+
+    '<div class="sheet-actions"><div class="right"><button type="button" class="btn" data-act="closeSheet">Close</button></div></div>',{kind:"mstory",mk:mk,noFocus:true});
+  var tr=document.querySelector(".ms-track");if(tr)tr.addEventListener("scroll",function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));document.querySelectorAll(".ms-dots i").forEach(function(x,j){x.className=j===i?"on":"";});},{passive:true});}
+Object.assign(REEL_ACTS,{
+  weekRecap:function(){UI.wkOff=0;sheetWeek();},
+  wkNav:function(el){UI.wkOff=Math.min(0,(UI.wkOff||0)+parseInt(el.dataset.v));sheetWeek();},
+  mStory:function(el){sheetMonthStory(el.dataset.v||mstoryMonth()||today().slice(0,7));}
+});
+CARD_WHEN.week="sun";
+TODAY_CARDS.splice(TODAY_CARDS.findIndex(function(c){return c[0]==="sun";})+1,0,["week","📊 How did I do this week (Sundays)"],["month","💌 Your month story (month end)"]);
 /* ---------- money: statements, budget and balances (Track → Money) ----------
    Data lives in its own doc, S.money:
    tx:       every payment, {id,d:"2026-10-30",a:"Monzo",t:"description",v:-12.5,c:"treats"}
@@ -5645,7 +5787,7 @@ V.today=function(){
     next:function(){return nextUpH();},
     sun:function(){return sunResetH();},
     protein:function(){return protRingH();},
-    books:function(){return readRingH();},stmt:function(){return stmtTodayH();},wrapped:function(){return wrappedCardH();},quote:function(){return quoteCardH();},
+    books:function(){return readRingH();},stmt:function(){return stmtTodayH();},wrapped:function(){return wrappedCardH();},week:function(){return weekCardH();},month:function(){return monthCardH();},quote:function(){return quoteCardH();},
     workout:function(){return nextWorkoutH();},
     glance:function(){return '<div class="sec gl-open"><button class="btn soft sm" data-act="go" data-v="glance">✿ At a glance</button></div>';},
     salah:function(){return todaySalahH(t);},
@@ -6971,13 +7113,13 @@ A.workNames=function(){sheetWorkNames();};
 </script>
 
 
-<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js?v=8b1d5c2663",{updateViaCache:"none"}).catch(function(){});});
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js?v=76205b3652",{updateViaCache:"none"}).catch(function(){});});
 /* Dec 2026: iPad Safari keeps Atelier open in the background for days and never reloads it, so it kept running
    an old version. When the app comes back to the front, ask the site which version is live (version.txt) and
    reload if it is newer, but never while something is unsaved, a sheet is open or she is typing. */
-(function(){var V="8b1d5c2663",busy=false;function chk(){if(busy||document.hidden||navigator.onLine===false)return;busy=true;
+(function(){var V="76205b3652",busy=false;function chk(){if(busy||document.hidden||navigator.onLine===false)return;busy=true;
 fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){busy=false;t=(t||"").trim();
-if(!/^[0-9a-f]{10}$/.test(t)||t===V)return;var d=window.dirty||{},w=window.writing||{},un=Object.keys(d).some(function(k){return d[k];})||Object.keys(w).some(function(k){return w[k];});
+if(!/^[0-9a-f]{10}$/.test(t)||t===V)return;var un=false;try{un=!!(window.__atBusy&&window.__atBusy());}catch(e){}
 var sh=document.querySelector("#sheetRoot"),ae=document.activeElement,ty=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
 if(un||(sh&&sh.innerHTML.trim())||ty){setTimeout(chk,20000);return;}location.reload();}).catch(function(){busy=false;});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(chk,800);});
